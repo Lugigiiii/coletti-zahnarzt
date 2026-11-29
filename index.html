@@ -239,7 +239,14 @@
           "closes": "17:00"
         }
       ],
-      "slogan": "Individuelle Lösungen, sorgfältig durchdacht."
+      "slogan": "Individuelle Lösungen, sorgfältig durchdacht.",
+      "amenityFeature": [
+        {
+          "@type": "LocationFeatureSpecification",
+          "name": "Parkplätze vor dem Gebäude",
+          "value": true
+        }
+      ]
     },
     {
       "@type": "Person",
@@ -375,7 +382,7 @@
           "name": "Wo befindet sich die Zahnarztpraxis Coletti?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "An der Hauptstrasse 23 in 4455 Zunzgen, Kanton Basel-Landschaft (Bezirk Sissach). Die Praxis besteht an diesem Standort seit 1992. Mit dem öffentlichen Verkehr erreichen Sie uns mit der Buslinie 107 (Sissach – Eptingen) bis zur Haltestelle «Zunzgen, Neumatt»."
+            "text": "An der Hauptstrasse 23 in 4455 Zunzgen, Kanton Basel-Landschaft (Bezirk Sissach). Die Praxis besteht an diesem Standort seit 1992. Mit dem öffentlichen Verkehr erreichen Sie uns mit der Buslinie 107 (Sissach – Eptingen) bis zur Haltestelle «Zunzgen, Neumatt». Parkplätze stehen direkt vor dem Gebäude zur Verfügung."
           }
         },
         {
@@ -407,7 +414,7 @@
           "name": "Bieten Sie Dentalhygiene an?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Ja. Wir bieten regelmässige professionelle Zahnreinigungen (Dentalhygiene) an. Wir entfernen Beläge und Zahnstein und beugen so Karies und Zahnfleischerkrankungen vor – ein wichtiger Teil der Vorsorge."
+            "text": "Ja. Wir bieten regelmässige professionelle Zahnreinigungen (Dentalhygiene) an. Wir entfernen Beläge und Zahnstein und beugen so Karies und Zahnfleischerkrankungen vor, damit ist die Dentalhygiene ein wichtiger Teil der Vorsorge."
           }
         },
         {
@@ -601,14 +608,12 @@
         </div>
 
         <!-- Photo pair: offset, editorial -->
-        <div class="mt-16 grid gap-10 sm:grid-cols-12 sm:gap-4 lg:gap-6">
-          <figure class="sm:col-span-7">
+        <div class="mx-auto mt-16 grid max-w-5xl grid-cols-12 items-end gap-3 sm:gap-5">
+          <figure class="col-span-7">
             <img src="assets/photos/zunzgen-empfang.jpg" alt="Empfang der Zahnarztpraxis Coletti an der Hauptstrasse 23 in Zunzgen" width="950" height="633" loading="lazy" decoding="async" class="aspect-[4/3] w-full rounded-3xl object-cover">
-            <figcaption class="mt-3 flex items-center gap-2 text-sm font-light text-ink/50"><span class="size-1.5 rounded-full bg-accent"></span>Empfang an der Hauptstrasse 23, Zunzgen</figcaption>
           </figure>
-          <figure class="sm:col-span-5 sm:mt-16 lg:mt-24">
+          <figure class="col-span-5">
             <img src="assets/photos/empfang-telefon-wide.jpg" alt="Mitarbeiterin am Telefon am Empfang der Zahnarztpraxis Coletti" width="950" height="633" loading="lazy" decoding="async" class="aspect-[4/5] w-full rounded-3xl object-cover object-[30%_50%]">
-            <figcaption class="mt-3 flex items-center gap-2 text-sm font-light text-ink/50"><span class="size-1.5 rounded-full bg-accent"></span>Persönlich erreichbar: 061 971 80 81</figcaption>
           </figure>
         </div>
 
@@ -885,7 +890,7 @@
           <h2 class="mt-6 max-w-2xl text-2xl font-light leading-snug text-ink/80 sm:text-3xl">Termine, Verschiebungen und Absagen nehmen wir ausschliesslich telefonisch entgegen.</h2>
 
           <div class="mt-10 flex items-center gap-3 sm:gap-5">
-            <a href="tel:+41619718081" class="press whitespace-nowrap rounded-2xl text-[clamp(2rem,7vw,6.5rem)] font-extralight leading-none tracking-[-0.04em] tabular-nums">061 971 80 81</a>
+            <a href="tel:+41619718081" class="press whitespace-nowrap rounded-2xl text-[clamp(2rem,4.5vw,4rem)] font-extralight leading-none tracking-[-0.035em] tabular-nums">061 971 80 81</a>
             <button id="copy-phone" type="button" class="swap press h-soft grid size-11 shrink-0 place-items-center rounded-full text-ink ring-1 ring-ink/15 sm:size-12" data-done="false" aria-label="Telefonnummer kopieren">
               <svg data-when="idle" class="col-start-1 row-start-1 size-[1.1rem]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
               <svg data-when="done" class="col-start-1 row-start-1 size-5 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
@@ -893,23 +898,36 @@
             <span id="copy-status" class="sr-only" aria-live="polite"></span>
           </div>
 
-          <div class="mt-14 grid gap-6 lg:grid-cols-12 lg:gap-10">
-            <div class="flex flex-col gap-3 sm:flex-row sm:flex-wrap lg:col-span-7 lg:self-end">
+          <div class="mt-10 grid gap-6 lg:grid-cols-12 lg:gap-10">
+            <div class="flex flex-col gap-3 sm:flex-row sm:flex-wrap lg:col-span-7 lg:self-start lg:pt-6">
               <a href="tel:+41619718081" class="btn-primary px-7 py-3.5"><span class="size-1.5 rounded-full bg-accent"></span>Jetzt anrufen</a>
               <a href="mailto:zunzgen@coletti.ch" data-mail-note class="btn-secondary px-7 py-3.5">E-Mail schreiben</a>
               <a href="https://www.google.com/maps/search/?api=1&query=Zahnarztpraxis+Coletti+AG%2C+Hauptstrasse+23%2C+4455+Zunzgen" target="_blank" rel="noopener" class="btn-secondary px-7 py-3.5">Google Maps <span aria-hidden="true" class="text-ink/40">↗</span></a>
             </div>
             <dl class="grid grid-cols-2 border-t border-ink/10 lg:col-span-5">
-              <div class="col-span-2 border-b border-ink/10 py-4 sm:col-span-1"><dt class="text-sm font-light text-ink/50">Adresse</dt><dd class="mt-1 leading-snug"><address class="not-italic">Hauptstrasse 23<br>4455 Zunzgen BL</address></dd></div>
-              <div class="col-span-2 border-b border-ink/10 py-4 sm:col-span-1"><dt class="text-sm font-light text-ink/50">E-Mail</dt><dd class="mt-1"><a class="press rounded underline decoration-accent decoration-1 underline-offset-4" href="mailto:zunzgen@coletti.ch" data-mail-note>zunzgen@coletti.ch</a></dd></div>
-              <div class="col-span-2 py-4">
-                <dt class="flex flex-wrap items-center justify-between gap-2 text-sm font-light text-ink/50">Öffnungszeiten <span id="open-status" class="hidden items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-medium" aria-live="polite"></span></dt>
-                <dd class="mt-2">
-                  <table class="w-full text-left tabular-nums">
-                    <tr><th scope="row" class="py-0.5 pr-4 font-normal">Montag – Freitag</th><td class="py-0.5"><time datetime="08:00">08:00</time> – <time datetime="12:00">12:00</time><span class="text-ink/30"> · </span><time datetime="13:00">13:00</time> – <time datetime="17:00">17:00</time></td></tr>
-                    <tr><th scope="row" class="py-0.5 pr-4 font-normal">Samstag, Sonntag</th><td class="py-0.5 text-ink/55">geschlossen</td></tr>
-                  </table>
-                  <p class="mt-3 text-sm font-light leading-relaxed text-ink/55">Die telefonische Erreichbarkeit kann von den Öffnungszeiten abweichen. Ist die Praxis telefonisch nicht erreichbar, informiert Sie unser Anrufbeantworter über die aktuellen Telefonzeiten.</p>
+              <div class="col-span-2 border-b border-ink/10 py-5 sm:col-span-1 sm:pr-6">
+                <dt class="text-sm font-light text-ink/50">Adresse</dt>
+                <dd class="mt-1.5 leading-relaxed"><address class="not-italic">Hauptstrasse 23<br>4455 Zunzgen BL</address><p class="mt-2 text-sm font-light text-ink/55">Parkplätze vor dem Gebäude</p></dd>
+              </div>
+              <div class="col-span-2 border-b border-ink/10 py-5 sm:col-span-1">
+                <dt class="text-sm font-light text-ink/50">E-Mail</dt>
+                <dd class="mt-1.5"><a class="press rounded underline decoration-accent decoration-1 underline-offset-4" href="mailto:zunzgen@coletti.ch" data-mail-note>zunzgen@coletti.ch</a></dd>
+              </div>
+              <div class="col-span-2 py-5">
+                <dt class="text-sm font-light text-ink/50">Öffnungszeiten</dt>
+                <dd class="mt-2.5">
+                  <span id="open-status" class="hidden items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium" aria-live="polite"></span>
+                  <div class="mt-4 grid gap-5 sm:grid-cols-2 sm:gap-6">
+                    <div>
+                      <p>Montag – Freitag</p>
+                      <p class="mt-1.5 font-light leading-relaxed tabular-nums text-ink/70"><time datetime="08:00">08:00</time> – <time datetime="12:00">12:00</time><br><time datetime="13:00">13:00</time> – <time datetime="17:00">17:00</time></p>
+                    </div>
+                    <div>
+                      <p>Samstag und Sonntag</p>
+                      <p class="mt-1.5 font-light leading-relaxed text-ink/55">geschlossen</p>
+                    </div>
+                  </div>
+                  <p class="mt-5 max-w-md text-sm font-light leading-relaxed text-ink/55">Die telefonische Erreichbarkeit kann von den Öffnungszeiten abweichen. Ist die Praxis telefonisch nicht erreichbar, informiert Sie unser Anrufbeantworter über die aktuellen Telefonzeiten.</p>
                 </dd>
               </div>
             </dl>
@@ -952,7 +970,7 @@
               <h3>Wo befindet sich die Zahnarztpraxis Coletti?</h3>
               <span class="faq-icon grid size-8 shrink-0 place-items-center rounded-full ring-1 ring-ink/15" aria-hidden="true"><svg class="size-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
             </summary>
-            <p class="max-w-2xl pb-6 pr-12 font-light leading-relaxed text-ink/65">An der Hauptstrasse 23 in 4455 Zunzgen, Kanton Basel-Landschaft (Bezirk Sissach). Die Praxis besteht an diesem Standort seit 1992. Mit dem öffentlichen Verkehr erreichen Sie uns mit der Buslinie 107 (Sissach – Eptingen) bis zur Haltestelle «Zunzgen, Neumatt».</p>
+            <p class="max-w-2xl pb-6 pr-12 font-light leading-relaxed text-ink/65">An der Hauptstrasse 23 in 4455 Zunzgen, Kanton Basel-Landschaft (Bezirk Sissach). Die Praxis besteht an diesem Standort seit 1992. Mit dem öffentlichen Verkehr erreichen Sie uns mit der Buslinie 107 (Sissach – Eptingen) bis zur Haltestelle «Zunzgen, Neumatt». Parkplätze stehen direkt vor dem Gebäude zur Verfügung.</p>
           </details>
           <details class="faq group border-b border-ink/10">
             <summary class="press flex cursor-pointer items-center justify-between gap-6 rounded-2xl py-5 text-lg font-light leading-snug sm:text-xl">
@@ -980,7 +998,7 @@
               <h3>Bieten Sie Dentalhygiene an?</h3>
               <span class="faq-icon grid size-8 shrink-0 place-items-center rounded-full ring-1 ring-ink/15" aria-hidden="true"><svg class="size-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
             </summary>
-            <p class="max-w-2xl pb-6 pr-12 font-light leading-relaxed text-ink/65">Ja. Wir bieten regelmässige professionelle Zahnreinigungen (Dentalhygiene) an. Wir entfernen Beläge und Zahnstein und beugen so Karies und Zahnfleischerkrankungen vor – ein wichtiger Teil der Vorsorge.</p>
+            <p class="max-w-2xl pb-6 pr-12 font-light leading-relaxed text-ink/65">Ja. Wir bieten regelmässige professionelle Zahnreinigungen (Dentalhygiene) an. Wir entfernen Beläge und Zahnstein und beugen so Karies und Zahnfleischerkrankungen vor, damit ist die Dentalhygiene ein wichtiger Teil der Vorsorge.</p>
           </details>
           <details class="faq group border-b border-ink/10">
             <summary class="press flex cursor-pointer items-center justify-between gap-6 rounded-2xl py-5 text-lg font-light leading-snug sm:text-xl">
@@ -1316,7 +1334,7 @@
         }
         status.innerHTML = `<span class="size-1.5 rounded-full ${open ? 'bg-accent' : 'bg-ink/30'}"></span>`;
         status.append(text);
-        status.className = `inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-medium ${open ? 'bg-accent/20 text-ink' : 'bg-ink/[0.05] text-ink/60'}`;
+        status.className = `inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium ${open ? 'bg-accent/20 text-ink' : 'bg-ink/[0.05] text-ink/60'}`;
       };
       updateStatus();
       setInterval(updateStatus, 60000);
