@@ -1,0 +1,61 @@
+# Zahnarztpraxis Coletti – Apache configuration for the static website.
+# Replaces the .htaccess of the previous Contao installation.
+
+Options -Indexes -MultiViews
+DirectoryIndex index.html
+ErrorDocument 404 /404.html
+
+AddDefaultCharset utf-8
+AddCharset utf-8 .html .css .txt .xml .webmanifest
+AddType application/manifest+json .webmanifest
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # HTTPS (also behind a proxy that terminates TLS)
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L,NE]
+
+  # coletti.ch → www.coletti.ch
+  RewriteCond %{HTTP_HOST} ^coletti\.ch$ [NC]
+  RewriteRule ^ https://www.coletti.ch%{REQUEST_URI} [R=301,L,NE]
+
+  # Pages of the previous website → matching place on the new one-pager (permanent, for Google)
+  RewriteRule ^(home|index)\.(html|php)$ https://%{HTTP_HOST}/ [R=301,L]
+  RewriteRule ^praxen\.html$ https://%{HTTP_HOST}/#praxis [R=301,L,NE]
+  RewriteRule ^behandlungen\.html$ https://%{HTTP_HOST}/#behandlungen [R=301,L,NE]
+  RewriteRule ^team\.html$ https://%{HTTP_HOST}/#team [R=301,L,NE]
+  RewriteRule ^kontakt\.html$ https://%{HTTP_HOST}/#kontakt [R=301,L,NE]
+  RewriteRule ^impressum-datenschutz\.html$ https://%{HTTP_HOST}/impressum.html [R=301,L]
+</IfModule>
+
+# Sync state of the FTP deployment: not public
+<Files ".ftp-deploy-sync-state.json">
+  Require all denied
+</Files>
+
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set X-Frame-Options "SAMEORIGIN"
+</IfModule>
+
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css text/plain text/xml application/xml image/svg+xml application/manifest+json application/javascript
+</IfModule>
+
+# Caching: pages always fresh, stylesheet a week, images a month
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresDefault "access plus 1 hour"
+  ExpiresByType text/html "access plus 0 seconds"
+  ExpiresByType text/plain "access plus 1 day"
+  ExpiresByType application/xml "access plus 1 day"
+  ExpiresByType text/css "access plus 1 week"
+  ExpiresByType image/jpeg "access plus 1 month"
+  ExpiresByType image/png "access plus 1 month"
+  ExpiresByType image/svg+xml "access plus 1 month"
+  ExpiresByType image/x-icon "access plus 1 month"
+  ExpiresByType image/vnd.microsoft.icon "access plus 1 month"
+</IfModule>
