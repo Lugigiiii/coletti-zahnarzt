@@ -46,7 +46,7 @@ jobs:
         run: |
           mkdir _site
           cp index.html 404.html impressum.html datenschutz.html \
-             robots.txt sitemap.xml site.webmanifest llms.txt _site/
+             robots.txt sitemap.xml site.webmanifest llms.txt .htaccess _site/
           cp -r assets _site/
           rm -rf _site/assets/originals _site/assets/screenshots _site/assets/excluded _site/assets/css/tailwind.css
           echo "Files to upload:" && find _site -type f | sort
