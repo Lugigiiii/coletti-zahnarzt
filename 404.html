@@ -14,7 +14,7 @@
     (() => {
       const path = location.pathname.toLowerCase();
       const map = [['impressum', 'impressum.html'], ['datenschutz', 'datenschutz.html'], ['team', '#team'], ['behandlung', '#behandlungen'],
-        ['kontakt', '#kontakt'], ['praxen', '#praxis'], ['praxis', '#praxis'], ['geschichte', '#geschichte']];
+        ['kontakt', '#kontakt'], ['praxen', '#praxis'], ['praxis', '#praxis'], ['geschichte', '#praxis']];
       const hit = map.find(([k]) => path.includes(k));
       const home = path.startsWith('/coletti-zahnarzt/') ? '/coletti-zahnarzt/' : '/';
       window.__home = home;
@@ -83,7 +83,6 @@
           <li><a href="/#praxis" data-home="praxis">Praxis</a></li>
           <li><a href="/#behandlungen" data-home="behandlungen">Behandlungen</a></li>
           <li><a href="/#team" data-home="team">Team</a></li>
-          <li><a href="/#geschichte" data-home="geschichte">Geschichte</a></li>
           <li><a href="/#fragen" data-home="fragen">Häufige Fragen</a></li>
           <li><a href="/#kontakt" data-home="kontakt">Kontakt</a></li>
         </ul>
