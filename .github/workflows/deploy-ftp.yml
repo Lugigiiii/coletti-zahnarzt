@@ -5,8 +5,8 @@
 #   FTP_USERNAME   FTP user
 #   FTP_PASSWORD   FTP password
 #
-# Optional repository variables (same page → Variables):
-#   FTP_SERVER_DIR  target folder on the server, must end with "/" (default: ./)
+# Optional settings, as repository variable or secret (either works):
+#   FTP_SERVER_DIR  target folder on the server, must end with "/" (default: ./), e.g. /www/
 #   FTP_PROTOCOL    ftps (default, encrypted), ftps-legacy or ftp (unencrypted)
 #   FTP_PORT        default: 21
 name: Deploy to hosting via FTP
@@ -51,13 +51,22 @@ jobs:
           rm -rf _site/assets/originals _site/assets/screenshots _site/assets/excluded _site/assets/css/tailwind.css
           echo "Files to upload:" && find _site -type f | sort
 
+      - name: Show target folder
+        env:
+          DIR_FROM_SECRET: ${{ secrets.FTP_SERVER_DIR }}
+          DIR_FROM_VAR: ${{ vars.FTP_SERVER_DIR }}
+        run: |
+          if [ -n "$DIR_FROM_SECRET" ]; then echo "Target folder: from secret FTP_SERVER_DIR (value hidden)";
+          elif [ -n "$DIR_FROM_VAR" ]; then echo "Target folder: $DIR_FROM_VAR (variable FTP_SERVER_DIR)";
+          else echo "::warning::FTP_SERVER_DIR is not set - uploading to the FTP login folder (./)"; fi
+
       - name: Upload via FTP
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
           server: ${{ secrets.FTP_SERVER }}
           username: ${{ secrets.FTP_USERNAME }}
           password: ${{ secrets.FTP_PASSWORD }}
-          protocol: ${{ vars.FTP_PROTOCOL || 'ftps' }}
-          port: ${{ vars.FTP_PORT || 21 }}
+          protocol: ${{ secrets.FTP_PROTOCOL || vars.FTP_PROTOCOL || 'ftps' }}
+          port: ${{ secrets.FTP_PORT || vars.FTP_PORT || 21 }}
           local-dir: ./_site/
-          server-dir: ${{ vars.FTP_SERVER_DIR || './' }}
+          server-dir: ${{ secrets.FTP_SERVER_DIR || vars.FTP_SERVER_DIR || './' }}
